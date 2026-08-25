@@ -1,0 +1,8 @@
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: quay-registry-operator
+  namespace: quay-registry
+spec:
+  targetNamespaces:
+  - quay-registry

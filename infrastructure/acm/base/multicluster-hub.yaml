@@ -1,0 +1,61 @@
+apiVersion: operator.open-cluster-management.io/v1
+kind: MultiClusterHub
+metadata:
+  name: redcloud-hub
+  namespace: open-cluster-management
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  availabilityConfig: High
+  imagePullSecret: pull-secret
+  localClusterName: local-cluster
+  overrides:
+    components:
+      - configOverrides: {}
+        enabled: true
+        name: app-lifecycle
+      - configOverrides: {}
+        enabled: true
+        name: cluster-lifecycle
+      - configOverrides: {}
+        enabled: true
+        name: cluster-permission
+      - configOverrides: {}
+        enabled: true
+        name: console
+      - configOverrides: {}
+        enabled: true
+        name: grc
+      - configOverrides: {}
+        enabled: true
+        name: insights
+      - configOverrides: {}
+        enabled: true
+        name: multicluster-engine
+      - configOverrides: {}
+        enabled: true
+        name: multicluster-observability
+      - configOverrides: {}
+        enabled: true
+        name: search
+      - configOverrides: {}
+        enabled: true
+        name: submariner-addon
+      - configOverrides: {}
+        enabled: true
+        name: volsync
+      - configOverrides: {}
+        enabled: true
+        name: cluster-backup
+      - configOverrides: {}
+        enabled: false
+        name: fine-grained-rbac-preview
+      - configOverrides: {}
+        enabled: false
+        name: siteconfig
+      - configOverrides: {}
+        enabled: false
+        name: cnv-mtv-integrations-preview
+  separateCertificateManagement: false

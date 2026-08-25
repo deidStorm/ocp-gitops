@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: quay-cluster2
+  namespace: openshift-gitops
+spec:
+  project: infrastructure
+  source:
+    repoURL: 'https://github.com/deidStorm/ocp-gitops.git'
+    targetRevision: master
+    path: infrastructure/quay/overlays/cluster2
+  destination:
+    server: 'https://api.cluster2.mydomain.com:6443'
+    namespace: openshift-gitops
+  syncPolicy: {}
+    # automated:
+    #   prune: true
+    #   selfHeal: true

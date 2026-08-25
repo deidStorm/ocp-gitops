@@ -1,0 +1,28 @@
+kind: K10
+apiVersion: apik10.kasten.io/v1alpha1
+metadata:
+  annotations:
+    helm.sdk.operatorframework.io/reconcile-period: 2m
+    helm.sdk.operatorframework.io/rollback-force: 'false'
+    argocd.argoproj.io/sync-wave: "1"
+  name: k10
+  namespace: kasten-io
+spec:
+  auth:
+    openshift:
+      enabled: true
+      dashboardURL: "https://kasten.apps.ocp4-baremetal.ocp.lab/k10"
+      openshiftURL: "https://api.ocp4-baremetal.ocp.lab:6443"
+      insecureCA: false
+  global:
+    persistence:
+      catalog:
+        size: ''
+      storageClass: 'nfs-client'
+  metering:
+    mode: ''
+  route:
+    enabled: true
+    host: 'kasten.apps.ocp4-baremetal.ocp.lab'
+    tls:
+      enabled: true

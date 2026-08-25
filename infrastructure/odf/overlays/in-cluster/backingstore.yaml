@@ -1,0 +1,51 @@
+apiVersion: noobaa.io/v1alpha1
+kind: BackingStore
+metadata:
+  name: aws-ocp-lab
+  namespace: openshift-storage
+  labels:
+    app: noobaa
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  s3Compatible:
+    endpoint: s3.eu-south-1.amazonaws.com
+    secret:
+      name: aws-ocp-lab-secret
+      namespace: openshift-storage
+    targetBucket: ocplab-mycompany
+  type: s3-compatible
+---
+apiVersion: noobaa.io/v1alpha1
+kind: BackingStore
+metadata:
+  name: minio-ocp-lab
+  namespace: openshift-storage
+  labels:
+    app: noobaa
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  s3Compatible:
+    endpoint: http://172.20.21.168:9000
+    secret:
+      name: minio-ocp-lab-secret
+      namespace: openshift-storage
+    targetBucket: ocp-lab
+  type: s3-compatible
+---
+apiVersion: noobaa.io/v1alpha1
+kind: BackingStore
+metadata:
+  labels:
+    app: noobaa
+  name: ontap
+  namespace: openshift-storage
+spec:
+  s3Compatible:
+    endpoint: 10.254.252.16
+    secret:
+      name: ontap-secret
+      namespace: openshift-storage
+    targetBucket: bucket01
+  type: s3-compatible

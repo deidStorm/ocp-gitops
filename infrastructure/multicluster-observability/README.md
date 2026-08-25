@@ -1,0 +1,1 @@
+documentazione: https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.9/html-single/observability/index#enabling-observability

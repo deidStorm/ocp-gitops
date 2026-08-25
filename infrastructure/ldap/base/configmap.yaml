@@ -1,0 +1,102 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ldap-ca
+  namespace: openshift-config
+data:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    MIIDlzCCAn+gAwIBAgIQHiWxDorXD79JUOMbZ2RveTANBgkqhkiG9w0BAQsFADBS
+    MRUwEwYKCZImiZPyLGQBGRYFbG9jYWwxGDAWBgoJkiaJk/IsZAEZFghzaW50aGVy
+    YTEfMB0GA1UEAxMWU2ludGhlcmEgRW50ZXJwcmlzZSBDQTAeFw0yMjA1MjkxNzI1
+    MzhaFw0zMjA1MjkxNzM1MzhaMFIxFTATBgoJkiaJk/IsZAEZFgVsb2NhbDEYMBYG
+    CgmSJomT8ixkARkWCHNpbnRoZXJhMR8wHQYDVQQDExZTaW50aGVyYSBFbnRlcnBy
+    aXNlIENBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA35U99TjNjF22
+    fXCUE/u0RyVW3uPgGm4+smfzp9YekBxLGEL46QYcS6mHaKEnzpZlGOPU6oy8I0aI
+    CqfLNesQpJCy9nM9+rWtrPlqGkKAlkMpu+NRYmpqntIlirei+F+B8mRjs/fh5N+D
+    G+nxiALZgjxfDDAvFoPPnSpXVfVbXiOgGVKHBF9hj3M0xmaaTlKWAAj1vGA2ChMZ
+    eEbyiRNmMaT1tcYc6WSGTys0kRXtJ+c5eBa9BRGfwhQ1RBFixByT/cnqoFNJx1Ff
+    jZTOi/Ek3OhSz3nh2cuVQrh9HyQpxcCx2H7IDD/JmEiMuQv2G1jb4dvOuFXEB30n
+    5zlGTaq1EQIDAQABo2kwZzATBgkrBgEEAYI3FAIEBh4EAEMAQTAOBgNVHQ8BAf8E
+    BAMCAYYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUzpYZ4OJCocJGQEp0sQtU
+    uu5dmU4wEAYJKwYBBAGCNxUBBAMCAQAwDQYJKoZIhvcNAQELBQADggEBABIeuZ/D
+    W0Du1rNzQkXE7xSARXM5ApA4N46Js+ObKS5drEKma5yNWY8ev/I374RfRb+xukdl
+    L8spaRKBD6Lg0+c7C7w6DEcxYHYoq2tuorJ/ABfaDfZpx4hix9nKBJq2oHdcAlY/
+    x0ykSileTLB34M4p5T4cVfUGMQtt7vJ2hLCJalG6hWtx97zo/cVbuiI9FGsUA06Q
+    fMrrBrR1yYpr7/KxkHeutVL0VvbWvnkooe4DXzwq8TS76wY+tr/TR7R1agwFvrpq
+    Ahc2J9hu0YYpXy2FJUcPScNbBYG7APx/h/0lPcoCW4ahFNeG8SJq49tbICrYXVt9
+    hX/oA+jZFaRH8EQ=
+    -----END CERTIFICATE-----
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ldap-ca
+  namespace: ldap-sync
+data:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    MIIDlzCCAn+gAwIBAgIQHiWxDorXD79JUOMbZ2RveTANBgkqhkiG9w0BAQsFADBS
+    MRUwEwYKCZImiZPyLGQBGRYFbG9jYWwxGDAWBgoJkiaJk/IsZAEZFghzaW50aGVy
+    YTEfMB0GA1UEAxMWU2ludGhlcmEgRW50ZXJwcmlzZSBDQTAeFw0yMjA1MjkxNzI1
+    MzhaFw0zMjA1MjkxNzM1MzhaMFIxFTATBgoJkiaJk/IsZAEZFgVsb2NhbDEYMBYG
+    CgmSJomT8ixkARkWCHNpbnRoZXJhMR8wHQYDVQQDExZTaW50aGVyYSBFbnRlcnBy
+    aXNlIENBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA35U99TjNjF22
+    fXCUE/u0RyVW3uPgGm4+smfzp9YekBxLGEL46QYcS6mHaKEnzpZlGOPU6oy8I0aI
+    CqfLNesQpJCy9nM9+rWtrPlqGkKAlkMpu+NRYmpqntIlirei+F+B8mRjs/fh5N+D
+    G+nxiALZgjxfDDAvFoPPnSpXVfVbXiOgGVKHBF9hj3M0xmaaTlKWAAj1vGA2ChMZ
+    eEbyiRNmMaT1tcYc6WSGTys0kRXtJ+c5eBa9BRGfwhQ1RBFixByT/cnqoFNJx1Ff
+    jZTOi/Ek3OhSz3nh2cuVQrh9HyQpxcCx2H7IDD/JmEiMuQv2G1jb4dvOuFXEB30n
+    5zlGTaq1EQIDAQABo2kwZzATBgkrBgEEAYI3FAIEBh4EAEMAQTAOBgNVHQ8BAf8E
+    BAMCAYYwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUzpYZ4OJCocJGQEp0sQtU
+    uu5dmU4wEAYJKwYBBAGCNxUBBAMCAQAwDQYJKoZIhvcNAQELBQADggEBABIeuZ/D
+    W0Du1rNzQkXE7xSARXM5ApA4N46Js+ObKS5drEKma5yNWY8ev/I374RfRb+xukdl
+    L8spaRKBD6Lg0+c7C7w6DEcxYHYoq2tuorJ/ABfaDfZpx4hix9nKBJq2oHdcAlY/
+    x0ykSileTLB34M4p5T4cVfUGMQtt7vJ2hLCJalG6hWtx97zo/cVbuiI9FGsUA06Q
+    fMrrBrR1yYpr7/KxkHeutVL0VvbWvnkooe4DXzwq8TS76wY+tr/TR7R1agwFvrpq
+    Ahc2J9hu0YYpXy2FJUcPScNbBYG7APx/h/0lPcoCW4ahFNeG8SJq49tbICrYXVt9
+    hX/oA+jZFaRH8EQ=
+    -----END CERTIFICATE-----
+---
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: ldap-group-syncer
+  namespace: ldap-sync
+data:
+  sync.yaml: |
+    kind: LDAPSyncConfig
+    apiVersion: v1
+    url: "ldaps://ADLAB01.mycompany.local:636"
+    insecure: false
+    bindDN: "CN=svc.me,OU=OrgU1,DC=mycompany,DC=local"
+    bindPassword:
+      file: "/etc/secrets/bindPassword"
+    ca: /etc/ldap-ca/ca.crt
+    augmentedActiveDirectory:
+      groupsQuery:
+          baseDN: "dc=mycompany,dc=local"
+          scope: "sub"
+          derefAliases: "never"
+          pageSize: 1000
+      groupUIDAttribute: "dn"
+      groupNameAttributes: ["cn"]
+      usersQuery:
+          baseDN: "dc=mycompany,dc=local"
+          scope: "sub"
+          derefAliases: "never"
+          pageSize: 1000
+          filter: "(objectclass=person)"
+      userNameAttributes: ["sAMAccountName"]
+      groupMembershipAttributes: ["memberOf"]
+---
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: ldap-whitelist
+  namespace: ldap-sync
+  labels:
+    app: cronjob-ldap-group-sync
+data:
+  whitelist.txt: |
+    CN=group-a,OU=Roles Admin Groups,OU=Roles  (Global),OU=OrgU1,DC=mycompany,DC=local

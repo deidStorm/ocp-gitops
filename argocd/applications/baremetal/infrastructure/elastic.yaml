@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: elastic
+  namespace: openshift-gitops
+spec:
+  project: infrastructure
+  source:
+    repoURL: 'https://github.com/deidStorm/ocp-gitops.git'
+    targetRevision: master
+    path: infrastructure/elastic/base
+  destination:
+    server: 'https://kubernetes.default.svc'
+  syncPolicy: {}
+    # automated:
+    #   prune: true
+    #   selfHeal: true

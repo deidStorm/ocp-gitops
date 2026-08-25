@@ -1,0 +1,2 @@
+# core user password changing
+[Documentation] (https://docs.redhat.com/en/documentation/openshift_container_platform/4.19/html-single/machine_configuration/index#core-user-password_machine-configs-configure)

@@ -1,0 +1,101 @@
+apiVersion: agent.k8s.elastic.co/v1alpha1
+kind: Agent 
+metadata:
+  name: elastic-agent 
+  namespace: elastic
+spec:
+  version: 9.1.0 
+  daemonSet:
+    podTemplate: 
+      spec:
+        automountServiceAccountToken: true 
+        serviceAccountName: elastic-agent 
+        securityContext:
+          runAsUser: 0
+          fsGroup: 0
+        volumes:
+          - name: varlogcontainers 
+            hostPath:
+              path: /var/log/containers 
+              type: Directory
+          - name: varlogpods 
+            hostPath:
+              path: /var/log/pods 
+              type: Directory
+          # - name: dockerc 
+          #   hostPath:
+          #     path: /var/lib/docker/containers 
+          #     type: Directory
+        containers:
+        - name: agent 
+          securityContext:
+            runAsUser: 0
+            privileged: true
+          env:
+          - name: NODE_NAME 
+            valueFrom: 
+              fieldRef:
+                fieldPath: spec.nodeName
+          volumeMounts:
+            - name: varlogcontainers
+              mountPath: /var/log/containers
+              readonly: true
+            - name: varlogpods
+              mountPath: /var/log/pods 
+              readonly: true
+            # - name: dockerc
+            #   mountPath: /var/lib/docker/containers
+            #   readonly: true
+          resources:
+            limits:
+              cpu: 500m
+              memory: 1024Mi
+            requests:
+              cpu: 500m
+              memory: 1024Mi
+  config: 
+    outputs:
+      default:
+        type: logstash 
+        hosts:
+        - "172.20.29.195:5044"
+        loadbalance: false
+        compression_level: 5
+        bulk_max_size: 2048
+        worker: 2
+    agent:
+      monitoring:
+        enabled: false
+    providers:
+      kubernetes:
+        node: ${NODE_NAME} 
+        scope: node
+    inputs:
+    - id: container-log-${kubernetes.pod.name}-${kubernetes.container.id}
+      type: filestream 
+      use_output: default
+      meta:
+        package:
+          name: kubernetes
+          version: 1.52.0
+      data_stream:
+        namespace: default
+      streams:
+        - id: container-log-$(kubernetes.pod.name)-${kubernetes.container.id}
+          data_stream:
+            dataset: kubernetes.container_logs
+            type: logs
+          prospector.scanner.symlinks: true
+          parsers:
+          - container:
+              stream: stdout 
+              format: cri
+          paths:
+            - /var/log/containers/*_nginx-pipelined_*${kubernetes.container.id}.log
+          #  - /var/log/containers/${kubernetes.pod.name}_${kubernetes.namespace}_${kubernetes.container.name}-${kubernetes.container.id}.log
+          # condition: ${kubernetes.namespace} != "ns-opentelemetry"
+          processors:
+          - decode_json_fields:
+              fields: ["message"] 
+              target: ""
+              overwrite_keys: true

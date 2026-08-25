@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nfs-provisioner
+  namespace: openshift-gitops
+spec:
+  project: infrastructure
+  source:
+    repoURL: 'https://github.com/deidStorm/ocp-gitops.git'
+    targetRevision: master
+    path: infrastructure/nfs-provisioner/base
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: openshift-gitops
+  syncPolicy: {} 
+    # automated:
+    #   # prune: true
+    #   selfHeal: true

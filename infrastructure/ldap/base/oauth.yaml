@@ -1,0 +1,44 @@
+apiVersion: config.openshift.io/v1
+kind: OAuth
+metadata:
+  name: cluster
+spec: 
+  identityProviders:
+  - ldap:
+      attributes:
+        email:
+        - mail
+        id:
+        - sAMAccountName
+        name:
+        - cn
+        preferredUsername:
+        - sAMAccountName
+      bindDN: "CN=svc.me,OU=OrgU1,DC=mycompany,DC=local"
+      bindPassword:
+        name: ldap-secret
+      ca: 
+        name: ldap-ca
+      insecure: false
+      url: ldaps://ADLAB01.mycompany.local/dc=mycompany,dc=local?sAMAccountName?sub?(objectClass=person)
+    mappingMethod: claim
+    name: LDAP-AD-mycompany
+    type: LDAP
+  - ldap:
+      attributes:
+        email:
+        - mail
+        id:
+        - sAMAccountName
+        name:
+        - cn
+        preferredUsername:
+        - sAMAccountName
+      bindDN: "CN=svc.me,OU=OrgU1,DC=mycompany,DC=local"
+      bindPassword:
+        name: ldap-secret
+      insecure: true
+      url: ldap://ADLAB01.mycompany.local:3268/dc=mycompany,dc=local?sAMAccountName?sub?(|(memberof=CN=Role_Openshift_Admins,OU=Roles Admin Groups,OU=Roles  \28Global\29,OU=Security,OU=Groups,OU=AD-Root,DC=mycompany,DC=local)(memberof=CN=Role_Openshift,OU=Openshift,OU=Roles Groups,OU=Roles  \28Global\29,OU=Security,OU=Groups,OU=AD-Root,DC=mycompany,DC=local))
+    mappingMethod: claim
+    name: LDAP-AD-mycompany-GC
+    type: LDAP

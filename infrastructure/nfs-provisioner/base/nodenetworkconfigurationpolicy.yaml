@@ -1,0 +1,119 @@
+    apiVersion: nmstate.io/v1
+    kind: NodeNetworkConfigurationPolicy
+    metadata:
+      name: node0-bond1-vlan993-policy
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: node-0
+      desiredState:
+        interfaces:
+         - name: bond1
+           state: up
+           type: bond
+           ipv4:
+              enabled: false
+              dhcp: false
+           link-aggregation:
+              mode: active-backup
+              options:
+                miimon: "150"
+              port:
+                - enp14s0
+                - enp13s0
+         - name: bond1.993
+           state: up
+           type: vlan
+           vlan:
+              base-iface: bond1
+              id: 993
+           ipv4:
+              enabled: true
+              dhcp: false
+              address:
+              - ip: 10.254.252.47
+                prefix-length: 24
+        # routes:
+        #   config:
+        #   - destination: 10.254.252.0/24
+        #     next-hop-interface: bond1.993
+        #     table-id: 254
+---
+    apiVersion: nmstate.io/v1
+    kind: NodeNetworkConfigurationPolicy
+    metadata:
+      name: node1-bond1-vlan993-policy
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: node-1
+      desiredState:
+        interfaces:
+         - name: bond1
+           state: up
+           type: bond
+           ipv4:
+              enabled: false
+              dhcp: false
+           link-aggregation:
+              mode: active-backup
+              options:
+                miimon: "150"
+              port:
+                - enp14s0
+                - enp13s0
+         - name: bond1.993
+           state: up
+           type: vlan
+           vlan:
+              base-iface: bond1
+              id: 993
+           ipv4:
+              enabled: true
+              dhcp: false
+              address:
+              - ip: 10.254.252.48
+                prefix-length: 24
+        # routes:
+        #   config:
+        #   - destination: 10.254.252.0/24
+        #     next-hop-interface: bond1.993
+        #     table-id: 254
+---
+    apiVersion: nmstate.io/v1
+    kind: NodeNetworkConfigurationPolicy
+    metadata:
+      name: node2-bond1-vlan993-policy
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: node-2
+      desiredState:
+        interfaces:
+          - name: bond1
+            state: up
+            type: bond
+            ipv4:
+              enabled: false
+              dhcp: false
+            link-aggregation:
+              mode: active-backup
+              options:
+                miimon: "150"
+              port:
+                - enp14s0
+                - enp13s0
+          - name: bond1.993
+            state: up
+            type: vlan
+            vlan:
+              base-iface: bond1
+              id: 993
+            ipv4:
+              enabled: true
+              dhcp: false
+              address:
+              - ip: 10.254.252.49
+                prefix-length: 24
+        # routes:
+        #   config:
+        #   - destination: 10.254.252.0/24
+        #     next-hop-interface: bond1.993
+        #     table-id: 254

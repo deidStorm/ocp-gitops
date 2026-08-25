@@ -1,0 +1,29 @@
+apiVersion: console.streamshub.github.com/v1alpha1
+kind: Console
+metadata:
+  name: kafka-lab-console
+  namespace: streams-kafka
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  hostname: kafka-lab-console.apps.cluster2.mydomain.com
+  kafkaClusters:
+    - adminProperties:
+        values: []
+        valuesFrom: []
+      consumerProperties:
+        values: []
+        valuesFrom: []
+      credentials:
+        kafkaUser:
+          name: admin-lab
+          namespace: streams-kafka
+      listener: plain
+      name: kafka-lab
+      namespace: streams-kafka
+      producerProperties:
+        values: []
+        valuesFrom: []
+      properties:
+        values: []
+        valuesFrom: []

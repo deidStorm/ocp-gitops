@@ -1,0 +1,23 @@
+kind: AnsibleAutomationPlatform
+apiVersion: aap.ansible.com/v1alpha1
+metadata:
+  name: aap-lab
+  namespace: aap
+spec:
+  database:
+    resource_requirements:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+    storage_requirements:
+      requests:
+        storage: 50Gi
+  controller:
+    disabled: false
+  eda:
+    disabled: false
+  hub:
+    disabled: false
+    storage_type: file
+    file_storage_storage_class: nfs-client
+    file_storage_size: 10Gi

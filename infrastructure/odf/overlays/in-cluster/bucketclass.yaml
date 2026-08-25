@@ -1,0 +1,15 @@
+apiVersion: noobaa.io/v1alpha1
+kind: BucketClass
+metadata:
+  name: aws-ocp-lab
+  namespace: openshift-storage
+  labels:
+    app: noobaa
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  placementPolicy:
+    tiers:
+      - backingStores:
+          - aws-ocp-lab
+        placement: Spread

@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: rhbk
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+  - list:
+      elements:
+      - namespace: rhbk-test
+      #- namespace: rh-keycloak
+  template:
+    metadata:
+      name: 'rhbk-{{.namespace}}'
+    spec:
+      project: infrastructure
+      source:
+        repoURL: https://github.com/deidStorm/ocp-gitops.git
+        targetRevision: HEAD
+        path: infrastructure/rhbk/base
+        kustomize:
+          namespace: '{{.namespace}}'
+          patches:
+            - target:
+                kind: OperatorGroup
+              patch: |-
+                - op: replace
+                  path: /spec/targetNamespaces
+                  value: ['{{.namespace}}']
+      destination:
+        server: 'https://kubernetes.default.svc'
+        namespace: '{{.namespace}}'

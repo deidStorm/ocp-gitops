@@ -1,0 +1,42 @@
+apiVersion: quay.redhat.com/v1
+kind: QuayRegistry
+metadata:
+  name: central
+  namespace: quay-registry
+  annotations:  
+    argocd.argoproj.io/sync-wave: "1"
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  components:
+  - kind: clair
+    managed: false
+  - kind: horizontalpodautoscaler
+    managed: false
+  - kind: mirror
+    managed: false
+  - kind: postgres
+    managed: true
+  - kind: redis
+    managed: true
+  - kind: objectstorage
+    managed: false
+  - kind: route
+    managed: true
+  - kind: monitoring
+    managed: false
+  - kind: tls
+    managed: true
+  - kind: quay
+    managed: true
+    overrides:
+      resources:
+        requests:
+          memory: 2Gi
+          cpu: 1000m
+        limits:
+          memory: 4Gi
+          cpu: 2000m
+  - kind: clairpostgres
+    managed: false
+  configBundleSecret: init-config-bundle
