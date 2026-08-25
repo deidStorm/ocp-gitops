@@ -15,13 +15,12 @@ This repository contains the declarative configuration for the platform and infr
 
 ```text
 argocd/
-  app-projects/       Argo CD Projects
-  applications/       Applications per environment
-  bootstrap/          Root Application
+  app-projects/          Argo CD Projects
+  applications/          Applications per environment
+  bootstrap/             Root Application
 infrastructure/
-  <component>/base/   Common configuration
-  <component>/overlays/
-                      Cluster-specific customizations
+  <component>/base/      Common configuration
+  <component>/overlays/  Cluster-specific customizations
 ```
 
 Each component follows the Kustomize `base` + `overlays` pattern where needed. To add a service, create the common configuration in `base`, add the required overlays, and register it in the correct environment's Argo CD application.
