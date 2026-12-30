@@ -1,0 +1,12 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: ontap-nfs-rwx-large
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+provisioner: csi.trident.netapp.io
+parameters:
+  backendType: ontap-nas
+  storagePools: "svm01-ontap:pool01"
+allowVolumeExpansion: true
+volumeBindingMode: "WaitForFirstConsumer"

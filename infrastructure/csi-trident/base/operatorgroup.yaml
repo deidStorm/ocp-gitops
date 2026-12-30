@@ -1,0 +1,10 @@
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  annotations:
+    olm.providedAPIs: TridentOrchestrator.v1.trident.netapp.io
+    argocd.argoproj.io/sync-wave: "0"    
+  namespace: trident-operator
+  name: trident-operator
+spec:
+  upgradeStrategy: Default

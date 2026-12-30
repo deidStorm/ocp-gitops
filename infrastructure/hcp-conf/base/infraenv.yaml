@@ -1,0 +1,20 @@
+apiVersion: agent-install.openshift.io/v1beta1
+kind: InfraEnv
+metadata:
+  finalizers:
+  - infraenv.agent-install.openshift.io/ai-deprovision
+  labels:
+    networkType: static
+  name: infraenv-test
+  namespace: manage-openshift-hcp
+spec:
+  cpuArchitecture: x86_64
+  imageType: full-iso
+  ipxeScriptType: DiscoveryImageAlways
+  nmStateConfigLabelSelector:
+    matchLabels:
+      infraenvs.agent-install.openshift.io: infraenv-test
+  pullSecretRef:
+    name: pull-secret
+  sshAuthorizedKey: 'ssh-ed25519 AAABBB111222 your@key'
+  ignitionConfigOverride: '{"ignition": { "version": "3.1.0" }, "passwd": {"users": [ {"name": "core", "passwordHash": "$6$yourpasswordhash"}]}}'

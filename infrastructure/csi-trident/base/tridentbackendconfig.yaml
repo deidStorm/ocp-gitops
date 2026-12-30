@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret-nas-svm-cert
+  namespace: trident
+type: Opaque
+stringData:
+  clientPrivateKey: "your-client-private-key"
+---
+apiVersion: trident.netapp.io/v1
+kind: TridentBackendConfig
+metadata:
+  name: backend-tbc-ontap-nas
+  namespace: trident
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  version: 1
+  backendName: backend-tbc-ontap-nas
+  storageDriverName: ontap-nas
+  managementLIF: 10.5.10.255
+  dataLIF: 10.5.10.255
+  svm: svm01
+  clientCertificate: "your-client-certificate"
+  storagePrefix: ocp01_
+  credentials:
+    name: secret-nas-svm-cert
+  autoExportPolicy: true 
+  autoExportCIDRs: 
+    - "10.5.9.26/32"
+    - "10.5.9.27/32"
+    - "10.5.9.73/32"

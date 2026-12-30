@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hcp-conf
+  namespace: openshift-gitops
+spec:
+  project: infrastructure
+  source:
+    repoURL: 'https://github.com/deidStorm/ocp-gitops.git'
+    targetRevision: master
+    path: infrastructure/hcp-conf/base
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: manage-openshift-hcp
+  syncPolicy: {}

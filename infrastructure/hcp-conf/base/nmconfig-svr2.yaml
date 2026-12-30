@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: svr2-bmc-secret
+  namespace: manage-openshift-hcp
+type: Opaque
+stringData:
+  username: operations
+  password: <secret-password>
+---
+apiVersion: metal3.io/v1alpha1
+kind: BareMetalHost
+metadata:
+  name: bmh-svr2
+  namespace: manage-openshift-hcp
+  annotations:
+    inspect.metal3.io: disabled
+    bmac.agent-install.openshift.io/hostname: svr2.example.com
+    bmac.agent-install.openshift.io/role: worker
+  labels:
+    infraenvs.agent-install.openshift.io: infraenv-test
+spec:
+  online: true
+  automatedCleaningMode: disabled
+  bootMACAddress: "00:00:5E:00:53:03"
+  bootMode: UEFI
+  bmc:
+    address: redfish-virtualmedia://10.0.0.16/redfish/v1/Systems/1
+    credentialsName: svr2-bmc-secret
+    disableCertificateVerification: true
+  rootDeviceHints:
+    deviceName: /dev/sda
+#  customDeploy:
+#    method: start_assisted_install
+---
+apiVersion: agent-install.openshift.io/v1beta1
+kind: NMStateConfig
+metadata:
+  name: nmconfig-svr2
+  namespace: manage-openshift-hcp
+  labels:
+    infraenvs.agent-install.openshift.io: infraenv-test
+    network-config: vlan201-bond0-svr1
+spec:
+  config:
+    interfaces:
+      - name: bond0
+        type: bond
+        state: up
+        ipv4:
+          enabled: false
+          dhcp: false
+        link-aggregation:
+          mode: 802.3ad
+          options:
+            lacp_rate: fast
+            miimon: "150"
+          port:
+          - eth1
+          - eth2
+        mtu: 9218
+      - name: bond0.201
+        state: up
+        type: vlan
+        vlan:
+            base-iface: bond0
+            id: 201
+        ipv4:
+            enabled: true
+            dhcp: false
+            address:
+            - ip: 10.5.5.6
+              prefix-length: 24
+    dns-resolver:
+      config:
+        search:
+          - example.com
+        server:
+          - 10.5.5.53
+    routes:
+      config:
+      - destination: 0.0.0.0/0
+        next-hop-address: 10.5.5.254
+        next-hop-interface: bond0.201
+  interfaces:
+    - name: eth1
+      macAddress: "00:00:5E:00:53:03"
+    - name: eth2
+      macAddress: "00:00:5E:00:53:04"
